@@ -1,0 +1,8 @@
+# Managed by fork-keeper. Schema: https://github.com/jorisdejosselin/fork-keeper/blob/main/schema/fork.schema.json
+upstream: home-assistant/mobile-apps-fcm-push
+why: Upstream publishes no container image or releases. We run our own push relay for our Home Assistant Companion fork (joict-forks/android, own Firebase project joict-ha-push), so we need an image of functions/ that follows upstream main.
+follow: branch
+image: {}
+consumers:
+  - where: automation:argocd/ha-push/
+    what: push relay deployment in namespace ha-push
